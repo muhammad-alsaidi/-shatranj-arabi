@@ -115,5 +115,6 @@ dependencies {
     implementation(libs.zxing.core)
 
     testImplementation(libs.junit)
+    implementation(libs.alata.sdk)
     testImplementation(libs.org.json)
 }
