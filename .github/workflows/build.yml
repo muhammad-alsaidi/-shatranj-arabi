@@ -33,15 +33,14 @@ jobs:
       - name: Build
         run: |
           chmod +x gradlew
-          ./gradlew --no-daemon clean assembleRelease bundleRelease
+          ./gradlew --no-daemon clean assembleDebug
 
       - name: Collect files
         run: |
           ver=$(grep -oP 'versionName = "\K[^"]+' app/build.gradle.kts)
           mkdir out
-          cp app/build/outputs/apk/release/app-release-unsigned.apk "out/$NAME-v$ver-unsigned.apk"
-          cp app/build/outputs/bundle/release/app-release.aab "out/$NAME-v$ver-unsigned.aab"
-          cp app/build/outputs/mapping/release/mapping.txt "out/$NAME-v$ver-mapping.txt"
+          cp app/build/outputs/apk/debug/app-debug.apk "out/$NAME-v$ver-unsigned.apk"
+          
           git log -1 --format="Commit %h, %ci: %s" > out/BUILD-INFO.txt
           echo "VER=$ver" >> "$GITHUB_ENV"
 
